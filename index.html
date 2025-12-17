@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizarrón de Horas Vacantes – DGETP UTU</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  color: #1a1a1a;
+}
+header {
+  background: #0b3c6d;
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+}
+header h1 { margin: 8px 0; font-size: 1.8rem; }
+header h2 { margin: 2px 0; font-size: 1rem; font-weight: normal; }
+
+.container {
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.info {
+  background: white;
+  border: 1px solid #d9dee5;
+  border-radius: 6px;
+  padding: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.info select {
+  padding: 5px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.campo {
+  background: white;
+  border: 1px solid #d9dee5;
+  border-radius: 6px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.2s;
+}
+.campo:hover {
+  background: #eaf1f8;
+  transform: translateY(-2px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #d9dee5;
+  margin-bottom: 25px;
+}
+thead {
+  background: #0b3c6d;
+  color: white;
+}
+th, td {
+  padding: 8px;
+  border: 1px solid #d9dee5;
+  font-size: 0.9rem;
+}
+th { text-align: center; }
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.resumen div {
+  background: white;
+  border: 1px solid #d9dee5;
+  border-radius: 6px;
+  padding: 15px;
+  text-align: center;
+}
+
+.aviso {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  border-radius: 6px;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+footer {
+  margin-top: 30px;
+  background: #e9ecef;
+  padding: 15px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Administración Nacional de Educación Pública</h2>
+  <h2>Dirección General de Educación Técnico Profesional – UTU</h2>
+  <h1>Pizarrón de Horas Vacantes</h1>
+</header>
+
+<div class="container">
+
+<div class="info">
+  <div><strong>Actualizado:</strong> <span id="fecha"></span></div>
+  <div><strong>Ámbito:</strong> EMS · FPB · Terciario UTU</div>
+
+  <div>
+    <strong>Trayecto:</strong><br>
+    <select id="filtroTrayecto"></select>
+  </div>
+
+  <div>
+    <strong>Departamento:</strong><br>
+    <select id="filtroDepto"></select>
+  </div>
+
+  <div>
+    <strong>Turno:</strong><br>
+    <select id="filtroTurno"></select>
+  </div>
+</div>
+
+<section class="campos">
+  <div class="campo">Área Científica</div>
+  <div class="campo">Área Científico-Tecnológica</div>
+  <div class="campo">Área Tecnológica</div>
+  <div class="campo">Área de Formación General</div>
+  <div class="campo">Área de Formación Técnica Específica</div>
+  <div class="campo">Área Social</div>
+  <div class="campo">Área Artística</div>
+</section>
+
+<table>
+<thead>
+<tr>
+  <th>Campo</th>
+  <th>Trayecto</th>
+  <th>Unidad Curricular</th>
+  <th>Centro</th>
+  <th>Departamento</th>
+  <th>Horas</th>
+  <th>Turno</th>
+  <th>Tipo</th>
+</tr>
+</thead>
+<tbody id="tabla"></tbody>
+</table>
+
+<section class="resumen">
+  <div><strong>Total de horas</strong><br><span id="horas">--</span></div>
+  <div><strong>Centros</strong><br><span id="centros">--</span></div>
+  <div><strong>Registros</strong><br><span id="registros">--</span></div>
+</section>
+
+<div class="aviso">
+<strong>Aviso:</strong> Pizarrón informativo. Las vacantes pueden modificarse hasta el acto de designación correspondiente.
+</div>
+
+</div>
+
+<footer>
+DGETP – UTU | ANEP<br>
+Sistema de consulta de horas vacantes
+</footer>
+
+<script>
+document.getElementById("fecha").textContent =
+  new Date().toLocaleString("es-UY");
+
+let datos = [];
+fetch("datos.json")
+  .then(r => r.json())
+  .then(j => { datos = j; inicializar(); });
+
+const tabla = document.getElementById("tabla");
+
+function inicializar() {
+  document.getElementById("horas").textContent =
+    datos.reduce((a,b)=>a+b.horas,0);
+  document.getElementById("centros").textContent =
+    [...new Set(datos.map(d=>d.centro))].length;
+  document.getElementById("registros").textContent = datos.length;
+
+  cargarSelect("filtroTrayecto", [...new Set(datos.map(d=>d.trayecto))]);
+  cargarSelect("filtroDepto", [...new Set(datos.map(d=>d.departamento))]);
+  cargarSelect("filtroTurno", [...new Set(datos.map(d=>d.turno))]);
+
+  document.querySelectorAll("select").forEach(s =>
+    s.onchange = () => cargarTabla()
+  );
+
+  cargarTabla();
+}
+
+function cargarSelect(id, valores) {
+  const s = document.getElementById(id);
+  s.innerHTML = '<option value="">Todos</option>' +
+    valores.map(v=>`<option>${v}</option>`).join("");
+}
+
+function cargarTabla(campo=null) {
+  const t = document.getElementById("filtroTrayecto").value;
+  const d = document.getElementById("filtroDepto").value;
+  const tu = document.getElementById("filtroTurno").value;
+
+  tabla.innerHTML = "";
+  datos
+    .filter(x => !campo || x.campo === campo)
+    .filter(x => !t || x.trayecto === t)
+    .filter(x => !d || x.departamento === d)
+    .filter(x => !tu || x.turno === tu)
+    .forEach(x => {
+      tabla.innerHTML += `
+      <tr>
+        <td>${x.campo}</td>
+        <td>${x.trayecto}</td>
+        <td>${x.unidad}</td>
+        <td>${x.centro}</td>
+        <td>${x.departamento}</td>
+        <td style="text-align:center">${x.horas}</td>
+        <td>${x.turno}</td>
+        <td>${x.tipo}</td>
+      </tr>`;
+    });
+}
+
+document.querySelectorAll(".campo").forEach(b =>
+  b.onclick = () => cargarTabla(b.textContent)
+);
+</script>
+
+</body>
+</html>
