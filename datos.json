@@ -1,0 +1,54 @@
+[
+  {
+    "nivel": "EBI",
+    "trayecto": "Educación Básica Integrada",
+    "campo": "Área Científica",
+    "unidad": "Ciencias Físicas",
+    "centro": "UTU Rivera",
+    "departamento": "Rivera",
+    "horas": 10,
+    "turno": "Matutino",
+    "tipo": "Interinato"
+  },
+  {
+    "nivel": "BT",
+    "trayecto": "Bachillerato Tecnológico",
+    "campo": "Área Científico-Tecnológica",
+    "unidad": "Física",
+    "centro": "UTU Rivera",
+    "departamento": "Rivera",
+    "horas": 12,
+    "turno": "Vespertino",
+    "tipo": "Interinato"
+  },
+  {
+    "nivel": "BTP",
+    "trayecto": "Bachillerato Técnico Profesional",
+    "campo": "Área Tecnológica",
+    "unidad": "Electrotecnia",
+    "centro": "UTU Tacuarembó",
+    "departamento": "Tacuarembó",
+    "horas": 8,
+    "turno": "Nocturno",
+    "tipo": "Suplencia"
+  },
+  {
+    "nivel": "FPB",
+    "trayecto": "Formación Profesional Básica",
+    "campo": "Área de Formación Técnica Específica",
+    "unidad": "Taller de Mecánica",
+    "centro": "UTU Paysandú",
+    "departamento": "Paysandú",
+    "horas": 10,
+    "turno": "Matutino",
+    "tipo": "Interinato"
+  },
+  {
+    "nivel": "Terciario",
+    "trayecto": "Carrera Técnica Terciaria",
+    "campo": "Área Científica",
+    "unidad": "Física Aplicada",
+    "centro": "Instituto Tecnológico Superior",
+    "departamento": "Montevideo",
+    "horas": 6,
+    "turno": "Nocturno",
